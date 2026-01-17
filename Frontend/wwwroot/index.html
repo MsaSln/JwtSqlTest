@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT SQL Test - Frontend</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JWT SQL Test Uygulaması</h1>
+            <nav id="nav-menu" style="display: none;">
+                <span id="welcome-user"></span>
+                <button id="logout-btn" class="btn btn-secondary">Çıkış Yap</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Login Form -->
+            <div id="login-section" class="section">
+                <div class="form-container">
+                    <h2>Giriş Yap</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">Kullanıcı Adı:</label>
+                            <input type="text" id="login-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Şifre:</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Giriş Yap</button>
+                        <p class="form-footer">
+                            Hesabınız yok mu? <a href="#" id="show-register">Kayıt Ol</a>
+                        </p>
+                    </form>
+                    <div id="login-error" class="error-message"></div>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-section" class="section" style="display: none;">
+                <div class="form-container">
+                    <h2>Kayıt Ol</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-username">Kullanıcı Adı:</label>
+                            <input type="text" id="register-username" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Şifre:</label>
+                            <input type="password" id="register-password" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+                        <p class="form-footer">
+                            Zaten hesabınız var mı? <a href="#" id="show-login">Giriş Yap</a>
+                        </p>
+                    </form>
+                    <div id="register-error" class="error-message"></div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products-section" class="section" style="display: none;">
+                <div class="products-container">
+                    <h2>Ürünler</h2>
+
+                    <!-- Add Product Form -->
+                    <div class="add-product-form">
+                        <h3>Yeni Ürün Ekle</h3>
+                        <form id="add-product-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-name">Ürün Adı:</label>
+                                    <input type="text" id="product-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-price">Fiyat:</label>
+                                    <input type="number" id="product-price" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-stock">Stok:</label>
+                                    <input type="number" id="product-stock" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-description">Açıklama:</label>
+                                    <input type="text" id="product-description">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Ürün Ekle</button>
+                        </form>
+                        <div id="product-error" class="error-message"></div>
+                    </div>
+
+                    <!-- Products List -->
+                    <div class="products-list">
+                        <h3>Ürün Listesi</h3>
+                        <table id="products-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ürün Adı</th>
+                                    <th>Açıklama</th>
+                                    <th>Fiyat</th>
+                                    <th>Stok</th>
+                                    <th>Oluşturulma</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody">
+                                <tr>
+                                    <td colspan="7" class="loading">Ürünler yükleniyor...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
